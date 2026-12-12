@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#18241e" />
+    <title>Cardroom · Sports card archive</title>
+    <meta
+      name="description"
+      content="Scan sports cards, review condition and organize your collection."
+    />
+    <link rel="icon" href="./media/mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./vendor/ocr/tesseract.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="bar">
+        <a href="#scan" class="brand" aria-label="Cardroom scan desk"
+          ><img src="./media/mark.svg" width="33" height="33" alt="" />Cardroom<span
+            class="brand-period"
+            >.</span
+          ></a
+        >
+        <nav aria-label="Main">
+          <a id="scanTab" href="#scan"><i data-icon="scan"></i>Scan desk</a
+          ><a id="archiveTab" href="#archive"><i data-icon="layers"></i>Archive</a>
+        </nav>
+        <span class="local"><b></b>On-device storage</span>
+      </div>
+    </header>
+    <main id="main"></main>
+    <footer>
+      <span>Cardroom</span><span>Sports card archive</span
+      ><a id="sourceLink" href="./cardroom-github.zip" download>Download GitHub project</a>
+    </footer>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="dialog-head">
+        <h2 id="dialogTitle"></h2>
+        <button class="iconbtn light" id="closeDialog" aria-label="Close dialog">
+          <i data-icon="x"></i>
+        </button>
+      </div>
+      <div id="dialogBody"></div>
+    </dialog>
+    <div role="status" aria-live="polite" id="toast"></div>
+    <input hidden type="file" id="upload" accept="image/*" /><input
+      hidden
+      type="file"
+      id="camera"
+      accept="image/*"
+      capture="environment"
+    /><input hidden type="file" id="restore" accept=".json,application/json" />
+  </body>
+</html>
